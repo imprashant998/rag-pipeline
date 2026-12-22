@@ -221,3 +221,13 @@ def cosine_similarity_search(query_vector, chunk_matrix):
     chunk_matrix = l2_normalize(chunk_matrix)
     return (chunk_matrix @ query_vector.T).ravel()
 
+# Step 17 - top_k_indices
+import numpy as np
+
+def top_k_indices(scores, k):
+    """Return indices of the k highest scores in descending order."""
+    # rank the score array and return the top-k positions as a numpy array
+    if k <=0:
+        return np.empty(0, dtype=int)
+    return np.argsort(-scores,kind="stable")[:k]
+
