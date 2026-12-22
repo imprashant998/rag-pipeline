@@ -57,3 +57,12 @@ def extract_text_from_html(html):
   parser.feed(html)
   return parser.get_text()
 
+# Step 4 - normalize_text
+import unicodedata
+def normalize_text(text):
+    # NFKC-normalize the text and collapse runs of whitespace into single spaces.
+    normalized = unicodedata.normalize("NFKC",text)
+    # normalisation is needed to make sure, similar chars but styled like bold, italics etc are mapped to same characters
+    return ' '.join(normalized.split())
+    # .split() treats \n \t\t etc as whitespace chars and split them based on that.
+
