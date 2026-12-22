@@ -112,7 +112,7 @@ def chunk_by_sentences(text, max_chars):
     sentences = re.split(r"(?<=[.!?])\s+", text) # keep the punctuations
     chunks = [sentences[0]] # each chunk is one or more sentences.
                 # each chunk can be max_chars length
-                # if a single sentence is greater than max_chars, we can keep that as on chunk
+                # if a single sentence is greater than max_chars, we can keep that as one chunk
     for sentence in sentences[1:]:
         if len(chunks[-1]) + len(sentence) < max_chars:
             chunks[-1] += ' '
