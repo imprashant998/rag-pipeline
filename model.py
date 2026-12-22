@@ -279,3 +279,12 @@ def compare_faiss_to_numpy(query_vector, chunk_matrix, index, k):
     _,top_k_idx_by_faiss = faiss_search(index, query_vector, k)
     return np.allclose(top_k_idx,top_k_idx_by_faiss)
 
+# Step 23 - save_faiss_index
+def save_faiss_index(index, path):
+    """Write `index` to `path` and return the index loaded back from disk."""
+    # persist the index to `path` and reload it; return the reloaded index
+    faiss.write_index(index,path)
+
+    loaded_index = faiss.read_index(path)
+    return loaded_index
+
