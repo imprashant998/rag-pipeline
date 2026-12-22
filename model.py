@@ -134,3 +134,18 @@ def chunk_with_overlap(text, chunk_size, overlap):
         p2 = p1 + chunk_size
     return chunks
 
+# Step 10 - attach_chunk_metadata
+def attach_chunk_metadata(chunks, source):
+    # wrap each chunk string with source, position, and chunk_id metadata.
+    # for citation and filtering based on source and other applications
+    chunks_with_metadata = []
+    for idx,chunk in enumerate(chunks):
+        chunk_with_metadata = {
+            'text':chunk,
+            'source':source,
+            'position':idx,
+            'chunk_id':f"{source}::{idx}"
+        }
+        chunks_with_metadata.append(chunk_with_metadata)
+    return chunks_with_metadata
+
