@@ -121,3 +121,16 @@ def chunk_by_sentences(text, max_chars):
             chunks.append(sentence)
     return chunks
 
+# Step 9 - chunk_with_overlap
+def chunk_with_overlap(text, chunk_size, overlap):
+    # return sliding-window chunks of length chunk_size sharing `overlap` chars
+    # chunk with overlap is done to preserve continuity of concepts across chunks. things like pronouns etc may become blackbox otherwise
+    p1 = 0
+    p2 = chunk_size
+    chunks = []
+    while p1<p2 and p1 < len(text):
+        chunks.append(text[p1:p2])
+        p1 = p2 - overlap
+        p2 = p1 + chunk_size
+    return chunks
+
