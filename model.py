@@ -18,7 +18,7 @@ def load_text_file(path):
 # Step 2 - load_text_directory
 import os
 def load_text_directory(directory):
-    # TODO: read every .txt file in `directory` and return their contents as a list of strings
+    # read every .txt file in `directory` and return their contents as a list of strings
     # we need to scan the directory in an ordered manner, using os.listdir would make it platform dependent
     # the most straight-forward way is to sort it lexico-graphically :)
     files = sorted([file for file in os.listdir(directory) if file.endswith(".txt")])
