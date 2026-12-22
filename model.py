@@ -180,3 +180,12 @@ def embed_chunks(model, chunks, batch_size=32):
         chunks = [chunk['text'] for chunk in chunks]
     return model.encode(chunks, batch_size = batch_size,precision = 'float32') # sentence transformers api already provided batch mode
 
+# Step 14 - l2_normalize
+import numpy as np
+
+def l2_normalize(matrix):
+    # TODO: rescale each row of `matrix` to unit L2 norm, leaving all-zero rows unchanged.
+    norm = np.linalg.norm(matrix,axis = 1,keepdims=True)
+    safe_norm = np.where(np.isclose(norm,0),1,norm) # anyway, dividing by 1, will preserve the near zero rows
+    return matrix / safe_norm
+
