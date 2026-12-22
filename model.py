@@ -12,4 +12,6 @@ def load_text_file(path):
     with open(path,'r', encoding = 'utf8') as f:
         content = f.read()
         return content
+    # utf-8 is needed to preseve things like emojis and modern symbols like $ etc
+    # the llm tokenizer is moslty aligned with utf-8
 
