@@ -24,3 +24,36 @@ def load_text_directory(directory):
     files = sorted([file for file in os.listdir(directory) if file.endswith(".txt")])
     return [load_text_file(os.path.join(directory,file)) for file in files]
 
+# Step 3 - extract_text_from_html
+from html.parser import HTMLParser
+
+
+class Parser(HTMLParser):
+
+  def __init__(self):
+    super().__init__()
+    self.text_parts = []
+    self._skip = False
+
+  def handle_starttag(self, tag, attrs):
+    if tag in ("style", "script"):
+      self._skip = True
+
+  def handle_endtag(self, tag):
+    if tag in ("style", "script"):
+      self._skip = False
+
+  def handle_data(self, data):
+    if not self._skip:
+      self.text_parts.append(data)
+
+  def get_text(self):
+    return "".join(self.text_parts)
+
+
+def extract_text_from_html(html):
+  # strip HTML tags and return only the visible text content
+  parser = Parser()
+  parser.feed(html)
+  return parser.get_text()
+
