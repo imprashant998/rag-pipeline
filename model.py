@@ -100,3 +100,24 @@ def chunk_by_tokens(text, tokenizer, max_tokens):
         enocded_chunks.append(tokens[i:i+max_tokens])
     return [tokenizer.decode(chunk) for chunk in enocded_chunks] # we could use batch_decode api as well for efficiency!!
 
+# Step 8 - chunk_by_sentences
+import re
+def chunk_by_sentences(text, max_chars):
+    # split text on .!? boundaries and greedily pack whole sentences under max_chars.
+    # we can treat sentence as one single piece of thought
+    # so, avoid breaking sentence 
+    text = text.strip()
+    if not text:
+        return []
+    sentences = re.split(r"(?<=[.!?])\s+", text) # keep the punctuations
+    chunks = [sentences[0]] # each chunk is one or more sentences.
+                # each chunk can be max_chars length
+                # if a single sentence is greater than max_chars, we can keep that as on chunk
+    for sentence in sentences[1:]:
+        if len(chunks[-1]) + len(sentence) < max_chars:
+            chunks[-1] += ' '
+            chunks[-1] += sentence
+        else:
+            chunks.append(sentence)
+    return chunks
+
