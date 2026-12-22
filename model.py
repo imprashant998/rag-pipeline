@@ -257,3 +257,16 @@ def build_faiss_index(chunk_matrix):
     index.add(chunk_matrix) # chunk_matrix is already expected to be normalised
     return index
 
+# Step 21 - faiss_search
+import numpy as np
+
+def faiss_search(index, query_vector, k):
+    """Return top-k (scores, indices) as 1D arrays for a single query vector."""
+    # query the FAISS index with the single query vector and return flat top-k arrays
+    # faiss index accept query in batches so reshape query_vector
+    query_vector = np.asarray(query_vector, dtype = np.float32)
+    query_vector = query_vector.reshape(1,-1)
+    faiss.normalize_L2(query_vector) # faiss in-place normaliser api, we could have used our own 
+    scores, top_k_idx = index.search(query_vector,k)
+    return scores.ravel(), top_k_idx.ravel()
+
