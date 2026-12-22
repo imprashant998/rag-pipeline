@@ -189,3 +189,25 @@ def l2_normalize(matrix):
     safe_norm = np.where(np.isclose(norm,0),1,norm) # anyway, dividing by 1, will preserve the near zero rows
     return matrix / safe_norm
 
+# Step 15 - save_corpus
+import json
+def save_corpus(embeddings, chunks, directory):
+    # persist embeddings (.npy) and chunks (.json) into directory, then reload and return both.
+    os.makedirs(directory, exist_ok=True)
+    embeddings_path = os.path.join(directory, "embeddings.npy")
+    np.save(embeddings_path,embeddings)
+
+    json_path = os.path.join(directory, "chunks.json")
+    with open(json_path,'w',encoding = 'utf-8') as file:
+        json.dump(chunks, file, indent = 4 )
+    
+    # write completed, reload now
+    reloaded_embeddings = np.load(embeddings_path)
+    with open(json_path,'r',encoding='utf-8') as file:
+        reloaded_chunks = json.load(file)
+    
+    return {
+        "embeddings": reloaded_embeddings, 
+        "chunks": reloaded_chunks
+        }
+
