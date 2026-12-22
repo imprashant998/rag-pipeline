@@ -149,3 +149,17 @@ def attach_chunk_metadata(chunks, source):
         chunks_with_metadata.append(chunk_with_metadata)
     return chunks_with_metadata
 
+# Step 11 - load_embedding_model
+from sentence_transformers import SentenceTransformer
+def load_embedding_model(model_name):
+    # return a sentence-transformers model instance for the given model_name.
+    model = SentenceTransformer(model_name)
+    return model
+
+    # LLM vs Sentence Transformers like BERT 
+
+    # though both use attention mechanism, they are different in the following manner
+    # LLM projects the embedidng dim to the vocab dim , no need to do so in sentence transformers
+    # LLM; the objective function is the cross entropy loss for the next token prediction; for sentenence transformers it is simply the similarity loss
+    # LLM; attention mask is needed to prevent earlier tokens from attending to the future tokens. for BERT, all tokens can attend to all tokens
+
