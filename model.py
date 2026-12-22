@@ -66,3 +66,16 @@ def normalize_text(text):
     return ' '.join(normalized.split())
     # .split() treats \n \t\t etc as whitespace chars and split them based on that.
 
+# Step 5 - make_document
+def make_document(text, source, title):
+    # wrap text with source and title metadata into a document dict.
+    
+    # source and title are useful for citations and filtering by source or title upfront at retrieval stage
+    # document is an object with text data plus source plus title 
+    document = {
+        'text':text,
+        'source':source,
+        'title':title
+    }
+    return document
+
