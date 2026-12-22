@@ -211,3 +211,13 @@ def save_corpus(embeddings, chunks, directory):
         "chunks": reloaded_chunks
         }
 
+# Step 16 - cosine_similarity_search
+import numpy as np
+
+def cosine_similarity_search(query_vector, chunk_matrix):
+    """Cosine similarity between query_vector (d,) and each row of chunk_matrix (n,d)."""
+    #compute cosine similarity between the query vector and every chunk row
+    query_vector = l2_normalize(query_vector.reshape(1,-1))
+    chunk_matrix = l2_normalize(chunk_matrix)
+    return (chunk_matrix @ query_vector.T).ravel()
+
