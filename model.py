@@ -270,3 +270,12 @@ def faiss_search(index, query_vector, k):
     scores, top_k_idx = index.search(query_vector,k)
     return scores.ravel(), top_k_idx.ravel()
 
+# Step 22 - compare_faiss_to_numpy
+def compare_faiss_to_numpy(query_vector, chunk_matrix, index, k):
+    # return True iff FAISS and numpy cosine search agree on the top-k indices
+    scores = cosine_similarity_search(query_vector, chunk_matrix)
+    top_k_idx = top_k_indices(scores,k)
+
+    _,top_k_idx_by_faiss = faiss_search(index, query_vector, k)
+    return np.allclose(top_k_idx,top_k_idx_by_faiss)
+
