@@ -169,3 +169,14 @@ def embed_text(model, text):
     vector = model.encode(text)
     return vector
 
+# Step 13 - embed_chunks
+def embed_chunks(model, chunks, batch_size=32):
+    """Batch-embed a list of chunk strings or chunk dicts into a 2D float32 matrix."""
+    # normalize chunk inputs to strings, encode in batches, return (n, d) float32 array
+    if not chunks:
+        d = model.get_sentence_embedding_dimension()
+        return np.empty((0,d), dtype = np.float32)
+    if isinstance(chunks[-1],dict):
+        chunks = [chunk['text'] for chunk in chunks]
+    return model.encode(chunks, batch_size = batch_size,precision = 'float32') # sentence transformers api already provided batch mode
+
