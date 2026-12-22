@@ -246,3 +246,14 @@ def retrieve(query, model, chunk_matrix, chunks, k):
     scores = cosine_similarity_search(query_vector,chunk_matrix)
     return top_k_chunks(scores,chunks,k)
 
+# Step 20 - build_faiss_index
+import faiss
+def build_faiss_index(chunk_matrix):
+    # build a FAISS inner-product index and add all rows of chunk_matrix to it
+    chunk_matrix = np.asarray(chunk_matrix, dtype = np.float32) # becuase faiss accepts float32
+    d = chunk_matrix.shape[-1]
+    index = faiss.IndexFlatIP(d) # no compression happens in IndexFlatIP in faiss, so exact match at the cost of compute O(rows*d) ; each row needs to scanned
+    # and each row needs to be dot product-ed with query vector at inference
+    index.add(chunk_matrix) # chunk_matrix is already expected to be normalised
+    return index
+
