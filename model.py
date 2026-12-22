@@ -88,3 +88,15 @@ def chunk_fixed_size(text, chunk_size):
         chunks.append(text[i:i+chunk_size]) # thanks to python for this slicing convinience, no need to worry for index bound for the last chunk
     return chunks
 
+# Step 7 - chunk_by_tokens
+def chunk_by_tokens(text, tokenizer, max_tokens):
+    # split text into chunks of at most max_tokens token ids using the tokenizer
+    # chunking based on string size is a little naive, though with modern llms having enough context length, we can chunk based on string length, as long as 
+    # we are sure that we won't exceed the max_seq_length or else everything past that would be truncated by the embedddign model or the api
+    # nevertheless, chunking based on tokens is more intutive and clean and robust
+    tokens = tokenizer.encode(text)
+    enocded_chunks = []
+    for i in range(0,len(tokens),max_tokens):
+        enocded_chunks.append(tokens[i:i+max_tokens])
+    return [tokenizer.decode(chunk) for chunk in enocded_chunks] # we could use batch_decode api as well for efficiency!!
+
