@@ -163,3 +163,9 @@ def load_embedding_model(model_name):
     # LLM; the objective function is the cross entropy loss for the next token prediction; for sentenence transformers it is simply the similarity loss
     # LLM; attention mask is needed to prevent earlier tokens from attending to the future tokens. for BERT, all tokens can attend to all tokens
 
+# Step 12 - embed_text
+def embed_text(model, text):
+    # Return a 1D float32 numpy embedding vector for the given text string.
+    vector = model.encode(text)
+    return vector
+
