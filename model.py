@@ -313,3 +313,12 @@ def truncate_context(context, max_chars):
         return context[:max_chars] # hard cutoff if no whitespace is found
     return context[:idx]
 
+# Step 27 - add_system_instruction
+def add_system_instruction(prompt):
+    """Prepend a fixed system instruction to the prompt."""
+    # return a string that starts with a system instruction telling the model to use only the context
+    system_prompt = "You are a helpful assistant. Answer the question using ONLY the provided context. If the answer is not in the context, say 'I do not know'."
+    if not prompt:
+        return system_prompt
+    return system_prompt + "\n\n" + prompt
+
