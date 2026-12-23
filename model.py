@@ -294,3 +294,12 @@ def build_prompt_template():
     prompt = "Read the context below. {context} \n Please answer the below user query. \n {question}"
     return prompt
 
+# Step 25 - format_context
+def format_context(retrieved):
+    # render each (chunk, score) as '[i] {text} (source={source})' and join with newlines
+    lines = []
+    for i in range(len(retrieved)):
+        chunk_dict, score = retrieved[i][0],retrieved[i][1]
+        lines.append(f"[{i+1}] {chunk_dict['text']} (source={chunk_dict['source']})")
+    return "\n".join(lines)
+
