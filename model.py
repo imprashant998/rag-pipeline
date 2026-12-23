@@ -288,3 +288,9 @@ def save_faiss_index(index, path):
     loaded_index = faiss.read_index(path)
     return loaded_index
 
+# Step 24 - build_prompt_template
+def build_prompt_template():
+    # RAG prompt template string with {context} and {question} placeholders.
+    prompt = "Read the context below. {context} \n Please answer the below user query. \n {question}"
+    return prompt
+
