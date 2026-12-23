@@ -303,3 +303,13 @@ def format_context(retrieved):
         lines.append(f"[{i+1}] {chunk_dict['text']} (source={chunk_dict['source']})")
     return "\n".join(lines)
 
+# Step 26 - truncate_context
+def truncate_context(context, max_chars):
+    # trim context so len(result) <= max_chars, preferring a whitespace boundary
+    if len(context) <=max_chars:
+        return context
+    idx = context.rfind(" ", 0, max_chars+1)
+    if idx == -1:
+        return context[:max_chars] # hard cutoff if no whitespace is found
+    return context[:idx]
+
