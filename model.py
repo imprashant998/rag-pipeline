@@ -322,3 +322,14 @@ def add_system_instruction(prompt):
         return system_prompt
     return system_prompt + "\n\n" + prompt
 
+# Step 28 - load_generator
+from transformers import AutoModelForCausalLM, AutoTokenizer
+def load_generator(model_name='sshleifer/tiny-gpt2'):
+    # load a small local causal LM and its tokenizer, ensuring tokenizer.pad_token is set.
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(model_name)
+    model.config.pad_token = tokenizer.pad_token
+    return model, tokenizer
+
